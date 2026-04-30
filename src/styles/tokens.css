@@ -1,0 +1,120 @@
+/* ============================================================
+   CEREBRIS OS — Design Tokens
+   A calm, spacious design system for thought.
+   ============================================================ */
+
+:root {
+  /* ── Color: Midnight Palette ─────────────────────────── */
+  --c-void:         hsl(230, 35%, 5%);
+  --c-abyss:        hsl(230, 30%, 8%);
+  --c-deep:         hsl(230, 25%, 11%);
+  --c-surface:      hsl(230, 20%, 14%);
+  --c-raised:       hsl(230, 18%, 18%);
+  --c-elevated:     hsl(230, 16%, 22%);
+
+  /* ── Color: Text ────────────────────────────────────── */
+  --c-text-primary:   hsl(220, 20%, 88%);
+  --c-text-secondary: hsl(220, 15%, 58%);
+  --c-text-tertiary:  hsl(220, 12%, 38%);
+  --c-text-ghost:     hsl(220, 10%, 25%);
+
+  /* ── Color: Accent — Luminous ───────────────────────── */
+  --c-accent:        hsl(210, 100%, 68%);
+  --c-accent-muted:  hsl(210, 60%, 45%);
+  --c-accent-glow:   hsla(210, 100%, 68%, 0.15);
+  --c-accent-pulse:  hsla(210, 100%, 68%, 0.08);
+
+  /* ── Color: Semantic ────────────────────────────────── */
+  --c-focus:      hsl(45, 90%, 65%);    /* warm gold — flow/focus */
+  --c-calm:       hsl(180, 40%, 55%);   /* soft teal — relaxed */
+  --c-alert:      hsl(15, 80%, 60%);    /* warm coral — attention */
+  --c-memory:     hsl(270, 50%, 65%);   /* soft violet — mnemonic */
+  --c-success:    hsl(150, 50%, 55%);   /* soft green */
+
+  /* ── Color: Glass ───────────────────────────────────── */
+  --glass-bg:     hsla(230, 25%, 12%, 0.65);
+  --glass-border: hsla(220, 20%, 40%, 0.12);
+  --glass-blur:   20px;
+
+  /* ── Typography ─────────────────────────────────────── */
+  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Outfit', var(--font-body);
+  --font-mono:    'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+
+  --fs-xs:    0.6875rem;   /* 11px */
+  --fs-sm:    0.8125rem;   /* 13px */
+  --fs-base:  0.9375rem;   /* 15px */
+  --fs-md:    1.0625rem;   /* 17px */
+  --fs-lg:    1.25rem;     /* 20px */
+  --fs-xl:    1.625rem;    /* 26px */
+  --fs-2xl:   2.25rem;     /* 36px */
+  --fs-3xl:   3.25rem;     /* 52px */
+
+  --fw-light:    300;
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+
+  --lh-tight:  1.2;
+  --lh-body:   1.55;
+  --lh-loose:  1.8;
+
+  --ls-tight:  -0.02em;
+  --ls-normal: 0;
+  --ls-wide:   0.04em;
+  --ls-ultra:  0.12em;
+
+  /* ── Spacing (8px grid) ─────────────────────────────── */
+  --sp-1:  0.25rem;   /* 4px */
+  --sp-2:  0.5rem;    /* 8px */
+  --sp-3:  0.75rem;   /* 12px */
+  --sp-4:  1rem;      /* 16px */
+  --sp-5:  1.5rem;    /* 24px */
+  --sp-6:  2rem;      /* 32px */
+  --sp-8:  3rem;      /* 48px */
+  --sp-10: 4rem;      /* 64px */
+  --sp-12: 5rem;      /* 80px */
+  --sp-16: 8rem;      /* 128px */
+
+  /* ── Border Radius ──────────────────────────────────── */
+  --r-xs:    4px;
+  --r-sm:    6px;
+  --r-md:    10px;
+  --r-lg:    14px;
+  --r-xl:    20px;
+  --r-2xl:   28px;
+  --r-full:  9999px;
+
+  /* ── Shadows ────────────────────────────────────────── */
+  --shadow-sm:   0 1px 3px hsla(230, 40%, 4%, 0.4);
+  --shadow-md:   0 4px 16px hsla(230, 40%, 4%, 0.5);
+  --shadow-lg:   0 8px 32px hsla(230, 40%, 4%, 0.6);
+  --shadow-glow: 0 0 40px var(--c-accent-glow);
+
+  /* ── Motion ─────────────────────────────────────────── */
+  --ease-out:      cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out:   cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth:   cubic-bezier(0.4, 0, 0.2, 1);
+
+  --dur-instant:   80ms;
+  --dur-fast:      150ms;
+  --dur-normal:    250ms;
+  --dur-slow:      400ms;
+  --dur-slower:    600ms;
+  --dur-drift:     1200ms;
+
+  --breathe-cycle: 4s;
+
+  /* ── Z-Index Scale ──────────────────────────────────── */
+  --z-canvas:      1;
+  --z-grid:        2;
+  --z-connections: 5;
+  --z-modules:     10;
+  --z-minimap:     50;
+  --z-status:      100;
+  --z-locus:       500;
+  --z-onboarding:  1000;
+  --z-eeg-panel:   200;
+}

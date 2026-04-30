@@ -1,0 +1,67 @@
+/* ============================================================
+   CEREBRIS OS — Canvas Styles
+   ============================================================ */
+
+#spatial-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-canvas);
+  overflow: hidden;
+  cursor: grab;
+}
+
+#spatial-canvas.grabbing {
+  cursor: grabbing;
+}
+
+#canvas-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* Grid */
+#canvas-grid {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grid);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+  background-image:
+    radial-gradient(circle, hsla(220, 20%, 30%, 0.15) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center center;
+}
+
+#canvas-grid.visible {
+  opacity: 1;
+}
+
+/* Zoom indicator */
+.canvas-zoom-indicator {
+  position: fixed;
+  bottom: var(--sp-5);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-minimap);
+  padding: var(--sp-1) var(--sp-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--c-text-tertiary);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-full);
+  backdrop-filter: blur(var(--glass-blur));
+  opacity: 0;
+  transition: opacity var(--dur-normal) var(--ease-out);
+  pointer-events: none;
+}
+
+.canvas-zoom-indicator.visible {
+  opacity: 1;
+}

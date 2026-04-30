@@ -1,0 +1,165 @@
+/* ============================================================
+   CEREBRIS OS — Locus Styles (Command Bar)
+   ============================================================ */
+
+.locus {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-locus);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 18vh;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-normal) var(--ease-out),
+              visibility var(--dur-normal);
+}
+
+.locus[aria-hidden="false"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.locus__backdrop {
+  position: absolute;
+  inset: 0;
+  background: hsla(230, 35%, 5%, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.locus__container {
+  position: relative;
+  width: min(580px, 90vw);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-xl);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  box-shadow: var(--shadow-lg), 0 0 80px hsla(210, 100%, 68%, 0.06);
+  overflow: hidden;
+  transform: translateY(-8px) scale(0.98);
+  transition: transform var(--dur-normal) var(--ease-spring);
+}
+
+.locus[aria-hidden="false"] .locus__container {
+  transform: translateY(0) scale(1);
+}
+
+.locus__glow {
+  position: absolute;
+  top: -1px; left: 20%; right: 20%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--c-accent), transparent);
+  opacity: 0.5;
+  border-radius: var(--r-full);
+}
+
+.locus__input-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+}
+
+.locus__icon {
+  font-size: var(--fs-lg);
+  color: var(--c-accent);
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 8px var(--c-accent-glow));
+}
+
+.locus__input {
+  flex: 1;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-light);
+  color: var(--c-text-primary);
+  caret-color: var(--c-accent);
+  letter-spacing: var(--ls-normal);
+}
+
+.locus__input::placeholder {
+  color: var(--c-text-ghost);
+  font-weight: var(--fw-light);
+}
+
+.locus__escape {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--c-text-ghost);
+  padding: 2px 6px;
+  background: var(--c-surface);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-xs);
+  flex-shrink: 0;
+}
+
+/* Suggestions */
+.locus__suggestions {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--dur-normal) var(--ease-out);
+}
+
+.locus__suggestions.has-items {
+  max-height: 320px;
+  border-top: 1px solid var(--glass-border);
+}
+
+.locus__suggestion {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-5);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.locus__suggestion:hover,
+.locus__suggestion.active {
+  background: hsla(210, 100%, 68%, 0.06);
+}
+
+.locus__suggestion-icon {
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: var(--fs-base);
+  background: var(--c-surface);
+  border-radius: var(--r-sm);
+  flex-shrink: 0;
+}
+
+.locus__suggestion-text {
+  flex: 1;
+}
+
+.locus__suggestion-title {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--c-text-primary);
+}
+
+.locus__suggestion-desc {
+  font-size: var(--fs-xs);
+  color: var(--c-text-tertiary);
+  margin-top: 1px;
+}
+
+.locus__suggestion-shortcut {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--c-text-ghost);
+}
+
+/* Footer */
+.locus__footer {
+  padding: var(--sp-2) var(--sp-5);
+  border-top: 1px solid var(--glass-border);
+}
+
+.locus__footer-hint {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--c-text-ghost);
+  letter-spacing: var(--ls-wide);
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Cerebris OS — A speculative calm-computing operating system that adapts to your mind." />
+  <meta name="theme-color" content="#0d0f1a" />
+  <title>Cerebris OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="cerebris-root">
+    <!-- Ambient background layer -->
+    <canvas id="ambient-canvas"></canvas>
+
+    <!-- Breathing overlay -->
+    <div id="breathing-overlay"></div>
+
+    <!-- Spatial canvas -->
+    <div id="spatial-canvas">
+      <div id="canvas-world">
+        <!-- Modules are rendered here -->
+      </div>
+      <div id="canvas-grid"></div>
+    </div>
+
+    <!-- Connection lines SVG layer -->
+    <svg id="connections-layer" xmlns="http://www.w3.org/2000/svg"></svg>
+
+    <!-- Status bar -->
+    <header id="status-bar">
+      <div class="status-bar__left">
+        <span class="status-bar__logo">◎ Cerebris</span>
+        <span class="status-bar__time" id="status-time"></span>
+      </div>
+      <div class="status-bar__center">
+        <button id="locus-trigger" aria-label="Open Locus">
+          <span class="locus-trigger__hint">⌘K</span>
+        </button>
+      </div>
+      <div class="status-bar__right">
+        <div class="status-bar__eeg" id="eeg-indicator">
+          <span class="eeg-dot"></span>
+          <span class="eeg-label">EEG</span>
+        </div>
+        <div class="status-bar__cognitive-load" id="cognitive-load-bar">
+          <div class="cognitive-load__fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- The Locus (Command Bar) -->
+    <div id="locus" class="locus" aria-hidden="true">
+      <div class="locus__backdrop"></div>
+      <div class="locus__container">
+        <div class="locus__glow"></div>
+        <div class="locus__input-row">
+          <span class="locus__icon">◎</span>
+          <input
+            id="locus-input"
+            class="locus__input"
+            type="text"
+            placeholder="What do you need?"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <kbd class="locus__escape">esc</kbd>
+        </div>
+        <div class="locus__suggestions" id="locus-suggestions"></div>
+        <div class="locus__footer">
+          <span class="locus__footer-hint">↑↓ navigate · ↵ select · esc close</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Minimap -->
+    <div id="minimap">
+      <div id="minimap-viewport"></div>
+    </div>
+
+    <!-- EEG Control Panel (dev) -->
+    <div id="eeg-panel" class="eeg-panel" aria-hidden="true">
+      <div class="eeg-panel__header">
+        <span>EEG Simulator</span>
+        <button id="eeg-panel-close" aria-label="Close">×</button>
+      </div>
+      <div class="eeg-panel__states">
+        <button class="eeg-state-btn" data-state="focused">Focused</button>
+        <button class="eeg-state-btn active" data-state="relaxed">Relaxed</button>
+        <button class="eeg-state-btn" data-state="flow">Flow</button>
+        <button class="eeg-state-btn" data-state="overwhelmed">Overwhelmed</button>
+        <button class="eeg-state-btn" data-state="drowsy">Drowsy</button>
+      </div>
+      <div class="eeg-panel__waves" id="eeg-wave-display"></div>
+    </div>
+
+    <!-- Onboarding overlay -->
+    <div id="onboarding" class="onboarding">
+      <div class="onboarding__content">
+        <div class="onboarding__logo">◎</div>
+        <h1 class="onboarding__title">Cerebris</h1>
+        <p class="onboarding__subtitle">A calm space for your mind</p>
+        <div class="onboarding__breathe">
+          <div class="onboarding__breathe-ring"></div>
+          <span class="onboarding__breathe-text">breathe</span>
+        </div>
+        <button id="onboarding-enter" class="onboarding__enter">Enter</button>
+        <p class="onboarding__hint">Press <kbd>⌘K</kbd> or <kbd>/</kbd> to summon the Locus</p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
